@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  task_service:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: task_service_container
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
